@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let continuar = true;
+        while (continuar) {
+            let numero1 = parseFloat (prompt("ingresar el primer numero"));
+            let numero2 = parseFloat (prompt("ingresa el segundo numero"));
+            let operacion = parseInt (prompt("1. suma\n2. Resta\n3. Multiplicacion\n4. Division\n0. Para Salir"));
+
+            if (operacion == 0){
+                alert ("Gracias por usar la calculadora")
+                continuar = false;
+                break;
+            }
+
+            function realizarOperacion (numero1, numero2, operacion){
+                if (operacion == 1){
+                    return numero1 + numero2;
+                } else if (operacion == 2){
+                    return numero1 - numero2;
+                } else if (operacion == 3){
+                    return numero1 * numero2;
+                } else if  (operacion == 4){
+                    if (numero2 == 0){
+                        return "ningun numero se puede dividir entre cero (0)";
+                    }
+                    return numero1 / numero2;
+                } else {
+                    return "operacion invalida";
+                }
+            }
+
+            let resultado = realizarOperacion (numero1, numero2, operacion);
+            alert ("el resultado de la operacion es: " + resultado);
+     }
+    </script>
+</body>
+</html>
